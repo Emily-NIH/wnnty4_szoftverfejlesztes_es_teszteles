@@ -1,0 +1,324 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.13.11, pytest-9.2.0, pluggy-1.7.0 -- <USER_HOME>\.pyenv\pyenv-win\versions\3.13.11\python.exe
+cachedir: .pytest_cache
+rootdir: <REPO>\stage_two
+collecting ... collected 15 items
+
+tests/test_quiz.py::test_load_questions_reads_valid_json FAILED          [  6%]
+tests/test_quiz.py::test_load_questions_reports_missing_file FAILED      [ 13%]
+tests/test_quiz.py::test_load_questions_reports_malformed_json FAILED    [ 20%]
+tests/test_quiz.py::test_load_questions_rejects_invalid_data[questions0] FAILED [ 26%]
+tests/test_quiz.py::test_load_questions_rejects_invalid_data[questions1] FAILED [ 33%]
+tests/test_quiz.py::test_load_questions_rejects_invalid_data[questions2] FAILED [ 40%]
+tests/test_quiz.py::test_load_questions_rejects_invalid_data[questions3] FAILED [ 46%]
+tests/test_quiz.py::test_load_questions_rejects_invalid_data[questions4] FAILED [ 53%]
+tests/test_quiz.py::test_load_questions_rejects_invalid_data[questions5] FAILED [ 60%]
+tests/test_quiz.py::test_load_questions_rejects_invalid_data[questions6] FAILED [ 66%]
+tests/test_quiz.py::test_answer_checking_normalizes_case_and_whitespace[ b -True] FAILED [ 73%]
+tests/test_quiz.py::test_answer_checking_normalizes_case_and_whitespace[-False] PASSED [ 80%]
+tests/test_quiz.py::test_answer_checking_normalizes_case_and_whitespace[X-False] PASSED [ 86%]
+tests/test_quiz.py::test_weighted_score_counts_correct_answers_and_rounds_percentage FAILED [ 93%]
+tests/test_quiz.py::test_play_quiz_loads_file_and_reports_weighted_result FAILED [100%]
+
+================================== FAILURES ===================================
+____________________ test_load_questions_reads_valid_json _____________________
+
+tmp_path = WindowsPath('C:/Users/eelleh/AppData/Local/Temp/pytest-of-user
+
+    def test_load_questions_reads_valid_json(tmp_path):
+        path = write_quiz(tmp_path / "questions.json")
+
+        questions = load_questions(path)
+
+>       assert len(questions) == 5
+E       assert 0 == 5
+E        +  where 0 = len([])
+
+tests\test_quiz.py:34: AssertionError
+__________________ test_load_questions_reports_missing_file ___________________
+
+tmp_path = WindowsPath('C:/Users/eelleh/AppData/Local/Temp/pytest-of-user
+
+    def test_load_questions_reports_missing_file(tmp_path):
+>       with pytest.raises(QuizDataError, match="read"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE QuizDataError
+
+tests\test_quiz.py:40: Failed
+_________________ test_load_questions_reports_malformed_json __________________
+
+tmp_path = WindowsPath('C:/Users/eelleh/AppData/Local/Temp/pytest-of-user
+
+    def test_load_questions_reports_malformed_json(tmp_path):
+        path = tmp_path / "questions.json"
+        path.write_text("{", encoding="utf-8")
+
+>       with pytest.raises(QuizDataError, match="read"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE QuizDataError
+
+tests\test_quiz.py:48: Failed
+____________ test_load_questions_rejects_invalid_data[questions0] _____________
+
+tmp_path = WindowsPath('C:/Users/eelleh/AppData/Local/Temp/pytest-of-user
+questions = [{'question': 'Question 0?', 'options': {'A': 'First', 'B': 'Second', 'C': 'Third', 'D': 'Fourth'}, 'correct_answer': ...', 'options': {'A': 'First', 'B': 'Second', 'C': 'Third', 'D': 'Fourth'}, 'correct_answer': 'B', 'difficulty': 'easy'}]
+
+    @pytest.mark.parametrize(
+        "questions",
+        [
+            [make_question(i) for i in range(4)],
+            [{**make_question(i), "options": {"A": "one"}} for i in range(5)],
+            [{**make_question(i), "correct_answer": "X"} for i in range(5)],
+            [{**make_question(i), "difficulty": "expert"} for i in range(5)],
+            [{**make_question(i), "question": ""} for i in range(5)],
+            [{**make_question(i), "correct_answer": []} for i in range(5)],
+            [{**make_question(i), "difficulty": []} for i in range(5)],
+        ],
+    )
+    def test_load_questions_rejects_invalid_data(tmp_path, questions):
+        path = write_quiz(tmp_path / "questions.json", questions)
+
+>       with pytest.raises(QuizDataError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE QuizDataError
+
+tests\test_quiz.py:67: Failed
+____________ test_load_questions_rejects_invalid_data[questions1] _____________
+
+tmp_path = WindowsPath('C:/Users/eelleh/AppData/Local/Temp/pytest-of-user
+questions = [{'question': 'Question 0?', 'options': {'A': 'one'}, 'correct_answer': 'B', 'difficulty': 'easy'}, {'question': 'Ques...ifficulty': 'easy'}, {'question': 'Question 4?', 'options': {'A': 'one'}, 'correct_answer': 'B', 'difficulty': 'easy'}]
+
+    @pytest.mark.parametrize(
+        "questions",
+        [
+            [make_question(i) for i in range(4)],
+            [{**make_question(i), "options": {"A": "one"}} for i in range(5)],
+            [{**make_question(i), "correct_answer": "X"} for i in range(5)],
+            [{**make_question(i), "difficulty": "expert"} for i in range(5)],
+            [{**make_question(i), "question": ""} for i in range(5)],
+            [{**make_question(i), "correct_answer": []} for i in range(5)],
+            [{**make_question(i), "difficulty": []} for i in range(5)],
+        ],
+    )
+    def test_load_questions_rejects_invalid_data(tmp_path, questions):
+        path = write_quiz(tmp_path / "questions.json", questions)
+
+>       with pytest.raises(QuizDataError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE QuizDataError
+
+tests\test_quiz.py:67: Failed
+____________ test_load_questions_rejects_invalid_data[questions2] _____________
+
+tmp_path = WindowsPath('C:/Users/eelleh/AppData/Local/Temp/pytest-of-user
+questions = [{'question': 'Question 0?', 'options': {'A': 'First', 'B': 'Second', 'C': 'Third', 'D': 'Fourth'}, 'correct_answer': ...', 'options': {'A': 'First', 'B': 'Second', 'C': 'Third', 'D': 'Fourth'}, 'correct_answer': 'X', 'difficulty': 'easy'}]
+
+    @pytest.mark.parametrize(
+        "questions",
+        [
+            [make_question(i) for i in range(4)],
+            [{**make_question(i), "options": {"A": "one"}} for i in range(5)],
+            [{**make_question(i), "correct_answer": "X"} for i in range(5)],
+            [{**make_question(i), "difficulty": "expert"} for i in range(5)],
+            [{**make_question(i), "question": ""} for i in range(5)],
+            [{**make_question(i), "correct_answer": []} for i in range(5)],
+            [{**make_question(i), "difficulty": []} for i in range(5)],
+        ],
+    )
+    def test_load_questions_rejects_invalid_data(tmp_path, questions):
+        path = write_quiz(tmp_path / "questions.json", questions)
+
+>       with pytest.raises(QuizDataError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE QuizDataError
+
+tests\test_quiz.py:67: Failed
+____________ test_load_questions_rejects_invalid_data[questions3] _____________
+
+tmp_path = WindowsPath('C:/Users/eelleh/AppData/Local/Temp/pytest-of-user
+questions = [{'question': 'Question 0?', 'options': {'A': 'First', 'B': 'Second', 'C': 'Third', 'D': 'Fourth'}, 'correct_answer': ... 'options': {'A': 'First', 'B': 'Second', 'C': 'Third', 'D': 'Fourth'}, 'correct_answer': 'B', 'difficulty': 'expert'}]
+
+    @pytest.mark.parametrize(
+        "questions",
+        [
+            [make_question(i) for i in range(4)],
+            [{**make_question(i), "options": {"A": "one"}} for i in range(5)],
+            [{**make_question(i), "correct_answer": "X"} for i in range(5)],
+            [{**make_question(i), "difficulty": "expert"} for i in range(5)],
+            [{**make_question(i), "question": ""} for i in range(5)],
+            [{**make_question(i), "correct_answer": []} for i in range(5)],
+            [{**make_question(i), "difficulty": []} for i in range(5)],
+        ],
+    )
+    def test_load_questions_rejects_invalid_data(tmp_path, questions):
+        path = write_quiz(tmp_path / "questions.json", questions)
+
+>       with pytest.raises(QuizDataError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE QuizDataError
+
+tests\test_quiz.py:67: Failed
+____________ test_load_questions_rejects_invalid_data[questions4] _____________
+
+tmp_path = WindowsPath('C:/Users/eelleh/AppData/Local/Temp/pytest-of-user
+questions = [{'question': '', 'options': {'A': 'First', 'B': 'Second', 'C': 'Third', 'D': 'Fourth'}, 'correct_answer': 'B', 'diffi...', 'options': {'A': 'First', 'B': 'Second', 'C': 'Third', 'D': 'Fourth'}, 'correct_answer': 'B', 'difficulty': 'easy'}]
+
+    @pytest.mark.parametrize(
+        "questions",
+        [
+            [make_question(i) for i in range(4)],
+            [{**make_question(i), "options": {"A": "one"}} for i in range(5)],
+            [{**make_question(i), "correct_answer": "X"} for i in range(5)],
+            [{**make_question(i), "difficulty": "expert"} for i in range(5)],
+            [{**make_question(i), "question": ""} for i in range(5)],
+            [{**make_question(i), "correct_answer": []} for i in range(5)],
+            [{**make_question(i), "difficulty": []} for i in range(5)],
+        ],
+    )
+    def test_load_questions_rejects_invalid_data(tmp_path, questions):
+        path = write_quiz(tmp_path / "questions.json", questions)
+
+>       with pytest.raises(QuizDataError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE QuizDataError
+
+tests\test_quiz.py:67: Failed
+____________ test_load_questions_rejects_invalid_data[questions5] _____________
+
+tmp_path = WindowsPath('C:/Users/eelleh/AppData/Local/Temp/pytest-of-user
+questions = [{'question': 'Question 0?', 'options': {'A': 'First', 'B': 'Second', 'C': 'Third', 'D': 'Fourth'}, 'correct_answer': ...?', 'options': {'A': 'First', 'B': 'Second', 'C': 'Third', 'D': 'Fourth'}, 'correct_answer': [], 'difficulty': 'easy'}]
+
+    @pytest.mark.parametrize(
+        "questions",
+        [
+            [make_question(i) for i in range(4)],
+            [{**make_question(i), "options": {"A": "one"}} for i in range(5)],
+            [{**make_question(i), "correct_answer": "X"} for i in range(5)],
+            [{**make_question(i), "difficulty": "expert"} for i in range(5)],
+            [{**make_question(i), "question": ""} for i in range(5)],
+            [{**make_question(i), "correct_answer": []} for i in range(5)],
+            [{**make_question(i), "difficulty": []} for i in range(5)],
+        ],
+    )
+    def test_load_questions_rejects_invalid_data(tmp_path, questions):
+        path = write_quiz(tmp_path / "questions.json", questions)
+
+>       with pytest.raises(QuizDataError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE QuizDataError
+
+tests\test_quiz.py:67: Failed
+____________ test_load_questions_rejects_invalid_data[questions6] _____________
+
+tmp_path = WindowsPath('C:/Users/eelleh/AppData/Local/Temp/pytest-of-user
+questions = [{'question': 'Question 0?', 'options': {'A': 'First', 'B': 'Second', 'C': 'Third', 'D': 'Fourth'}, 'correct_answer': ...n 4?', 'options': {'A': 'First', 'B': 'Second', 'C': 'Third', 'D': 'Fourth'}, 'correct_answer': 'B', 'difficulty': []}]
+
+    @pytest.mark.parametrize(
+        "questions",
+        [
+            [make_question(i) for i in range(4)],
+            [{**make_question(i), "options": {"A": "one"}} for i in range(5)],
+            [{**make_question(i), "correct_answer": "X"} for i in range(5)],
+            [{**make_question(i), "difficulty": "expert"} for i in range(5)],
+            [{**make_question(i), "question": ""} for i in range(5)],
+            [{**make_question(i), "correct_answer": []} for i in range(5)],
+            [{**make_question(i), "difficulty": []} for i in range(5)],
+        ],
+    )
+    def test_load_questions_rejects_invalid_data(tmp_path, questions):
+        path = write_quiz(tmp_path / "questions.json", questions)
+
+>       with pytest.raises(QuizDataError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE QuizDataError
+
+tests\test_quiz.py:67: Failed
+________ test_answer_checking_normalizes_case_and_whitespace[ b -True] ________
+
+answer = ' b ', expected = True
+
+    @pytest.mark.parametrize(
+        ("answer", "expected"),
+        [
+            (" b ", True),
+            ("", False),
+            ("X", False),
+        ],
+    )
+    def test_answer_checking_normalizes_case_and_whitespace(answer, expected):
+>       assert is_correct_answer(answer, "B") is expected
+E       AssertionError: assert False is True
+E        +  where False = is_correct_answer(' b ', 'B')
+
+tests\test_quiz.py:80: AssertionError
+______ test_weighted_score_counts_correct_answers_and_rounds_percentage _______
+
+    def test_weighted_score_counts_correct_answers_and_rounds_percentage():
+        questions = [
+            make_question(1, "easy"),
+            make_question(2, "medium"),
+            make_question(3, "hard"),
+            make_question(4, "easy"),
+            make_question(5, "medium"),
+        ]
+
+>       assert calculate_weighted_score(questions, ["B", "B", "X", "B", "X"]) == (
+            3,
+            4,
+            9,
+            44,
+        )
+E       AssertionError: assert (0, 0, 0, 0) == (3, 4, 9, 44)
+E
+E         At index 0 diff: 0 != 3
+E
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     3,
+E         ?     ^...
+E
+E         ...Full output truncated, use '-vv' to show
+
+tests\test_quiz.py:92: AssertionError
+____________ test_play_quiz_loads_file_and_reports_weighted_result ____________
+
+tmp_path = WindowsPath('C:/Users/eelleh/AppData/Local/Temp/pytest-of-user
+
+    def test_play_quiz_loads_file_and_reports_weighted_result(tmp_path):
+        path = write_quiz(
+            tmp_path / "questions.json",
+            [make_question(i, "medium" if i == 1 else "easy") for i in range(5)],
+        )
+        answers = iter([" b ", "X", "B", "B", "B"])
+        output = []
+
+        result = play_quiz(path, input_fn=lambda _: next(answers), output_fn=output.append)
+
+>       assert result == (4, 4, 6, 67)
+E       AssertionError: assert (0, 0, 0, 0) == (4, 4, 6, 67)
+E
+E         At index 0 diff: 0 != 4
+E
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         -     4,
+E         ?     ^...
+E
+E         ...Full output truncated, use '-vv' to show
+
+tests\test_quiz.py:110: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_quiz.py::test_load_questions_reads_valid_json - assert 0 == 5
+FAILED tests/test_quiz.py::test_load_questions_reports_missing_file - Failed:...
+FAILED tests/test_quiz.py::test_load_questions_reports_malformed_json - Faile...
+FAILED tests/test_quiz.py::test_load_questions_rejects_invalid_data[questions0]
+FAILED tests/test_quiz.py::test_load_questions_rejects_invalid_data[questions1]
+FAILED tests/test_quiz.py::test_load_questions_rejects_invalid_data[questions2]
+FAILED tests/test_quiz.py::test_load_questions_rejects_invalid_data[questions3]
+FAILED tests/test_quiz.py::test_load_questions_rejects_invalid_data[questions4]
+FAILED tests/test_quiz.py::test_load_questions_rejects_invalid_data[questions5]
+FAILED tests/test_quiz.py::test_load_questions_rejects_invalid_data[questions6]
+FAILED tests/test_quiz.py::test_answer_checking_normalizes_case_and_whitespace[ b -True]
+FAILED tests/test_quiz.py::test_weighted_score_counts_correct_answers_and_rounds_percentage
+FAILED tests/test_quiz.py::test_play_quiz_loads_file_and_reports_weighted_result
+======================== 13 failed, 2 passed in 0.29s =========================

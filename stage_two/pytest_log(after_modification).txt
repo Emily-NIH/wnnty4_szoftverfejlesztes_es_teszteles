@@ -1,0 +1,23 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.13.11, pytest-9.2.0, pluggy-1.7.0 -- <USER_HOME>\.pyenv\pyenv-win\versions\3.13.11\python.exe
+cachedir: .pytest_cache
+rootdir: <REPO>\stage_two
+collecting ... collected 15 items
+
+tests/test_quiz.py::test_load_questions_reads_valid_json PASSED          [  6%]
+tests/test_quiz.py::test_load_questions_reports_missing_file PASSED      [ 13%]
+tests/test_quiz.py::test_load_questions_reports_malformed_json PASSED    [ 20%]
+tests/test_quiz.py::test_load_questions_rejects_invalid_data[questions0] PASSED [ 26%]
+tests/test_quiz.py::test_load_questions_rejects_invalid_data[questions1] PASSED [ 33%]
+tests/test_quiz.py::test_load_questions_rejects_invalid_data[questions2] PASSED [ 40%]
+tests/test_quiz.py::test_load_questions_rejects_invalid_data[questions3] PASSED [ 46%]
+tests/test_quiz.py::test_load_questions_rejects_invalid_data[questions4] PASSED [ 53%]
+tests/test_quiz.py::test_load_questions_rejects_invalid_data[questions5] PASSED [ 60%]
+tests/test_quiz.py::test_load_questions_rejects_invalid_data[questions6] PASSED [ 66%]
+tests/test_quiz.py::test_answer_checking_normalizes_case_and_whitespace[ b -True] PASSED [ 73%]
+tests/test_quiz.py::test_answer_checking_normalizes_case_and_whitespace[-False] PASSED [ 80%]
+tests/test_quiz.py::test_answer_checking_normalizes_case_and_whitespace[X-False] PASSED [ 86%]
+tests/test_quiz.py::test_weighted_score_counts_correct_answers_and_rounds_percentage PASSED [ 93%]
+tests/test_quiz.py::test_play_quiz_loads_file_and_reports_weighted_result PASSED [100%]
+
+============================= 15 passed in 0.10s ==============================

@@ -2,11 +2,12 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-cd "$SCRIPT_DIR"
+PROJECT_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
+cd "$PROJECT_ROOT"
 
-if [[ ! -x ".venv/bin/python" ]]; then
+if [[ ! -x "$SCRIPT_DIR/.venv/bin/python" ]]; then
     echo "Virtual environment not found. Run ./setup_venv.sh first." >&2
     exit 1
 fi
 
-exec ".venv/bin/python" quiz.py
+exec "$SCRIPT_DIR/.venv/bin/python" -m stage_three.quiz

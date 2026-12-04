@@ -105,11 +105,10 @@ passing, and run them again after refactoring.
 
 ## Stage 1 testing
 
-Use Python's built-in `unittest` framework; no test dependency needs to be
-installed. From the project directory, run:
+The supplied Stage 1 tests use `pytest`. From the `stage_one` directory, run:
 
 ```bash
-python -m unittest -v
+python -m pytest -v
 ```
 
 Write focused tests for correct and incorrect choices, blank and invalid
@@ -297,3 +296,22 @@ Write tests before implementing each behavior:
 Test timing without real delays by controlling or substituting the clock used
 by the game. Also test the minimum-question rule with pools where excluding
 fast, correct answers would leave either five or fewer than five questions.
+
+## Running tests and TDD log
+
+Run each stage's tests from the indicated directory:
+
+```bash
+cd stage_one
+python -m pytest -v
+
+cd ../stage_two
+python -m pytest -v
+
+cd ..
+python -m pytest -v stage_three/tests
+```
+
+The recorded RED/GREEN test runs and their outcomes are in
+[TDD_LOG.md](./TDD_LOG.md).
+Raw pytest output files are saved in the corresponding stage directories.
